@@ -96,14 +96,19 @@ export default function MarketTicker() {
           throw new Error("Market provider returned no assets");
         }
 
+        const validAssets = snapshot.assets.filter(
+          (asset) =>
+            typeof asset.price === "number" &&
+            Number.isFinite(asset.price) &&
+            asset.price >= 0,
+        );
+        if (validAssets.length === 0) {
+          throw new Error("Market provider returned no valid prices");
+        }
+
         if (active) {
           setMarket({
-            assets: snapshot.assets.filter(
-              (asset) =>
-                typeof asset.price === "number" &&
-                Number.isFinite(asset.price) &&
-                asset.price >= 0,
-            ),
+            assets: validAssets,
             updatedAt: snapshot.updatedAt,
             source: snapshot.source,
             stale: Boolean(snapshot.stale),
