@@ -20,7 +20,7 @@ const config: NextConfig = {
           {
             key: "Content-Security-Policy",
             value:
-              "default-src 'self'; script-src 'self' 'unsafe-inline' " +
+              "default-src 'self'; script-src 'self' 'unsafe-inline' https://s3.tradingview.com " +
               (process.env.NODE_ENV === "development"
                 ? "'unsafe-eval'; "
                 : "; ") +
