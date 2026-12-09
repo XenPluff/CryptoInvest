@@ -11,7 +11,7 @@ const proxyDispatcher =
 export function externalFetch(
   url: string,
   options: RequestInit = {},
-): Promise<Response> {
+): Promise<globalThis.Response> {
   if (new URL(url).protocol !== "https:")
     throw new Error("External services require verified HTTPS.");
   return fetch(url, {
