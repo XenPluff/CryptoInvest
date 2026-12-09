@@ -231,7 +231,7 @@ api.get("/markets", async (req, res) => {
         (async () => {
           const marketUrl = `https://api.coingecko.com/api/v3/coins/markets?vs_currency=${currency.toLowerCase()}&ids=bitcoin,ethereum,solana,binancecoin,tether&order=market_cap_desc&per_page=5&page=1&sparkline=false`;
           const apiKey = process.env.COINGECKO_DEMO_API_KEY?.trim();
-          let response: Response | undefined;
+          let response: globalThis.Response | undefined;
           let lastError: unknown;
           for (let attempt = 0; attempt < 3; attempt += 1) {
             try {
