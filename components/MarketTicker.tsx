@@ -4,11 +4,11 @@ import { useEffect, useRef } from "react";
 import styles from "./market-ticker.module.css";
 
 const TRADINGVIEW_SYMBOLS = [
-  { proName: "BINANCE:BTCUSDT", title: "Bitcoin" },
-  { proName: "BINANCE:ETHUSDT", title: "Ethereum" },
-  { proName: "BINANCE:SOLUSDT", title: "Solana" },
-  { proName: "BINANCE:BNBUSDT", title: "BNB" },
-  { proName: "CRYPTOCAP:USDT", title: "Tether" },
+  "BINANCE:BTCUSDT",
+  "BINANCE:ETHUSDT",
+  "BINANCE:SOLUSDT",
+  "BINANCE:BNBUSDT",
+  "CRYPTOCAP:USDT",
 ];
 
 export default function MarketTicker() {
@@ -20,24 +20,23 @@ export default function MarketTicker() {
 
     container.replaceChildren();
 
-    const script = document.createElement("script");
-    script.src =
-      "https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js";
-    script.async = true;
-    script.type = "text/javascript";
-    script.text = JSON.stringify({
-      symbols: TRADINGVIEW_SYMBOLS,
-      showSymbolLogo: true,
-      isTransparent: true,
-      displayMode: "adaptive",
-      colorTheme: "dark",
-      locale: "en",
-    });
+    // TradingView's current Ticker Tape web component scrolls horizontally
+    // without requiring the visitor to interact with it.
+    const ticker = document.createElement("tv-ticker-tape");
+    ticker.setAttribute("symbols", TRADINGVIEW_SYMBOLS.join(","));
+    ticker.setAttribute("direction", "horizontal");
+    ticker.setAttribute("item-size", "normal");
+    container.appendChild(ticker);
 
-    container.appendChild(script);
+    const script = document.createElement("script");
+    script.type = "module";
+    script.src = "https://www.tradingview-widget.com/w/en/tv-ticker-tape.js";
+    document.head.appendChild(script);
 
     return () => {
       container.replaceChildren();
+      // Keep the shared module script in the document; removing it can
+      // interrupt another mounted instance during client-side navigation.
     };
   }, []);
 
@@ -47,7 +46,7 @@ export default function MarketTicker() {
         <div
           className={styles.widget}
           ref={widgetRef}
-          aria-label="Scrolling live cryptocurrency market prices"
+          aria-label="Automatically scrolling live cryptocurrency market prices"
         />
       </div>
     </section>
