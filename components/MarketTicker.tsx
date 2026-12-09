@@ -19,6 +19,7 @@ export default function MarketTicker() {
     if (!container) return;
 
     container.replaceChildren();
+
     const script = document.createElement("script");
     script.src =
       "https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js";
@@ -28,10 +29,11 @@ export default function MarketTicker() {
       symbols: TRADINGVIEW_SYMBOLS,
       showSymbolLogo: true,
       isTransparent: true,
-      displayMode: "regular",
+      displayMode: "adaptive",
       colorTheme: "dark",
       locale: "en",
     });
+
     container.appendChild(script);
 
     return () => {
@@ -45,7 +47,7 @@ export default function MarketTicker() {
         <div
           className={styles.widget}
           ref={widgetRef}
-          aria-label="Automatically scrolling live cryptocurrency prices"
+          aria-label="Scrolling live cryptocurrency market prices"
         />
       </div>
     </section>
