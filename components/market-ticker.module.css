@@ -30,3 +30,21 @@
   .status { white-space: normal; }
   .sourceNote { width: 100%; padding: 0 0 12px; }
 }
+
+.widget {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+}
+.widget :global(iframe) {
+  width: 100% !important;
+  max-width: 100%;
+}
+@media (max-width: 650px) {
+  .widget {
+    flex-basis: 100%;
+    min-height: 58px;
+  }
+}
