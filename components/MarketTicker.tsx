@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { useTranslation } from "@/lib/i18n";
 import styles from "./market-ticker.module.css";
 
 const TRADINGVIEW_SYMBOLS = [
@@ -13,7 +12,6 @@ const TRADINGVIEW_SYMBOLS = [
 ];
 
 export default function MarketTicker() {
-  const { t } = useTranslation();
   const widgetRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -42,20 +40,12 @@ export default function MarketTicker() {
   }, []);
 
   return (
-    <section className={styles.band} aria-label={t("Market insights")} dir="ltr">
+    <section className={styles.band} aria-label="Live cryptocurrency prices" dir="ltr">
       <div className="container market-inner">
-        <div className="market-label">
-          <span>
-            {t("MARKET INSIGHTS")}
-            <strong className={styles.status}>
-              {t("Market data by TradingView")}
-            </strong>
-          </span>
-        </div>
         <div
           className={styles.widget}
           ref={widgetRef}
-          aria-label={t("Live cryptocurrency market prices")}
+          aria-label="Automatically scrolling live cryptocurrency prices"
         />
       </div>
     </section>
