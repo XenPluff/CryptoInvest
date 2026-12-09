@@ -229,14 +229,33 @@ api.get("/markets", async (req, res) => {
       marketPending.set(
         currency,
         (async () => {
-          const response = await externalFetch(
-            `https://api.coingecko.com/api/v3/coins/markets?vs_currency=${currency.toLowerCase()}&ids=bitcoin,ethereum,solana,binancecoin,tether&order=market_cap_desc&per_page=5&page=1&sparkline=false`,
-            {
-              signal: AbortSignal.timeout(7000),
-              headers: { accept: "application/json" },
-            },
-          );
-          if (!response.ok) throw new Error("Provider unavailable");
+          const marketUrl = `https://api.coingecko.com/api/v3/coins/markets?vs_currency=${currency.toLowerCase()}&ids=bitcoin,ethereum,solana,binancecoin,tether&order=market_cap_desc&per_page=5&page=1&sparkline=false`;
+          const apiKey = process.env.COINGECKO_DEMO_API_KEY?.trim();
+          let response: Response | undefined;
+          let lastError: unknown;
+          for (let attempt = 0; attempt < 3; attempt += 1) {
+            try {
+              response = await externalFetch(marketUrl, {
+                signal: AbortSignal.timeout(12000),
+                headers: {
+                  accept: "application/json",
+                  ...(apiKey ? { "x-cg-demo-api-key": apiKey } : {}),
+                },
+              });
+              if (response.ok) break;
+              if (![429, 500, 502, 503, 504].includes(response.status) || attempt === 2)
+                throw new Error(`CoinGecko returned HTTP ${response.status}`);
+            } catch (error) {
+              lastError = error;
+              if (attempt === 2) throw error;
+            }
+            const retryAfter = Number(response?.headers.get("retry-after"));
+            const delayMs = Number.isFinite(retryAfter) && retryAfter > 0
+              ? Math.min(retryAfter * 1000, 5000)
+              : 750 * (attempt + 1);
+            await new Promise((resolve) => setTimeout(resolve, delayMs));
+          }
+          if (!response?.ok) throw lastError ?? new Error("CoinGecko request failed");
           const data = z
             .array(
               z.object({
@@ -271,7 +290,11 @@ api.get("/markets", async (req, res) => {
       );
     try {
       await marketPending.get(currency);
-    } catch {
+    } catch (error) {
+      console.warn(
+        "[markets] CoinGecko request failed:",
+        error instanceof Error ? error.message : "Unknown provider error",
+      );
       const cached = marketCache.get(currency);
       if (!cached || Date.now() - cached.loadedAt > 900000)
         return res.status(503).json({
