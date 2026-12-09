@@ -1,16 +1,32 @@
 .band {
   min-width: 0;
   width: 100%;
-  overflow: hidden;
   border-block: 1px solid var(--border);
   background: var(--surface);
 }
-.widget {
+.status {
   display: block;
-  width: 100%;
-  height: 58px;
-  border: 0;
-  color-scheme: normal;
-  pointer-events: none;
-  user-select: none;
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: var(--type-caption);
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.message {
+  min-width: 0;
+  flex: 1;
+  padding: 14px 0;
+  color: var(--muted);
+  font-size: var(--type-small);
+}
+.sourceNote {
+  color: var(--muted);
+  font-size: var(--type-caption);
+  white-space: nowrap;
+}
+@media (max-width: 650px) {
+  .status { white-space: normal; }
+  .sourceNote { width: 100%; padding: 0 0 12px; }
 }
