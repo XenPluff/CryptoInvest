@@ -1,50 +1,93 @@
 .band {
   min-width: 0;
   width: 100%;
+  overflow: hidden;
   border-block: 1px solid var(--border);
   background: var(--surface);
 }
-.status {
-  display: block;
-  margin-top: 3px;
-  color: var(--muted);
-  font-size: var(--type-caption);
-  font-weight: 400;
-  letter-spacing: 0;
-  line-height: 1.4;
-  white-space: nowrap;
+
+.inner {
+  display: flex;
+  align-items: center;
+  min-height: 90px;
+  gap: 20px;
 }
+
+.viewport {
+  min-width: 0;
+  width: 100%;
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, #000 3%, #000 97%, transparent);
+}
+
+.track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  min-width: max-content;
+  animation: market-ticker-scroll 32s linear infinite;
+  will-change: transform;
+}
+
+.viewport:hover .track {
+  animation-play-state: paused;
+}
+
+.asset {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 12px;
+  min-width: 205px;
+  padding: 4px 25px;
+  border-inline-start: 1px solid var(--border);
+}
+
+.details {
+  min-width: 0;
+}
+
 .message {
   min-width: 0;
-  flex: 1;
   padding: 14px 0;
   color: var(--muted);
   font-size: var(--type-small);
 }
-.sourceNote {
-  color: var(--muted);
-  font-size: var(--type-caption);
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
   white-space: nowrap;
-}
-@media (max-width: 650px) {
-  .status { white-space: normal; }
-  .sourceNote { width: 100%; padding: 0 0 12px; }
+  border: 0;
 }
 
-.widget {
-  flex: 1 1 0;
-  min-width: 0;
-  min-height: 64px;
-  display: flex;
-  align-items: center;
+@keyframes market-ticker-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
 }
-.widget :global(iframe) {
-  width: 100% !important;
-  max-width: 100%;
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    animation: none;
+  }
 }
+
 @media (max-width: 650px) {
-  .widget {
-    flex-basis: 100%;
-    min-height: 58px;
+  .inner {
+    min-height: 72px;
+  }
+
+  .asset {
+    min-width: 185px;
+    padding-inline: 18px;
+  }
+
+  .track {
+    animation-duration: 26s;
   }
 }
