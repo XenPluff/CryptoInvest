@@ -25,7 +25,7 @@
   align-items: center;
   width: max-content;
   min-width: max-content;
-  animation: market-ticker-scroll 32s linear infinite;
+  animation: market-ticker-scroll 22s linear infinite;
   will-change: transform;
 }
 
@@ -71,11 +71,6 @@
   to { transform: translateX(-50%); }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .track {
-    animation: none;
-  }
-}
 
 @media (max-width: 650px) {
   .inner {
